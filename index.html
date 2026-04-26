@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>培训管理系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 页面头部 -->
+        <header>
+            <h1>培训管理系统</h1>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-module="courses">课程管理</a></li>
+                    <li><a href="#" class="nav-link" data-module="enrollment">培训报名</a></li>
+                    <li><a href="#" class="nav-link" data-module="archives">培训档案</a></li>
+                    <li><a href="#" class="nav-link" data-module="reports">统计报表</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- 主内容区域 -->
+        <main>
+            <!-- 课程管理模块 -->
+            <section id="courses-module" class="module active">
+                <div class="module-header">
+                    <h2>课程管理</h2>
+                    <button id="add-course-btn" class="btn btn-primary">新增课程</button>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="course-search" placeholder="搜索课程名称或讲师...">
+                    <select id="course-type-filter">
+                        <option value="">所有类型</option>
+                        <option value="管理">管理</option>
+                        <option value="技术">技术</option>
+                        <option value="销售">销售</option>
+                        <option value="制度">制度</option>
+                    </select>
+                    <select id="course-status-filter">
+                        <option value="">所有状态</option>
+                        <option value="进行中">进行中</option>
+                        <option value="已结束">已结束</option>
+                    </select>
+                </div>
+                
+                <table id="courses-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>课程名称</th>
+                            <th>类型</th>
+                            <th>时长(小时)</th>
+                            <th>讲师</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 数据将通过JavaScript动态生成 -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 培训报名模块 -->
+            <section id="enrollment-module" class="module">
+                <div class="module-header">
+                    <h2>培训报名</h2>
+                    <div class="user-info">
+                        <span>当前员工：</span>
+                        <select id="employee-select">
+                            <!-- 员工列表将通过JavaScript动态生成 -->
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="enrollment-search" placeholder="搜索课程名称或讲师...">
+                    <select id="enrollment-status-filter">
+                        <option value="">所有状态</option>
+                        <option value="进行中">进行中</option>
+                        <option value="已结束">已结束</option>
+                    </select>
+                </div>
+                
+                <table id="enrollment-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>课程名称</th>
+                            <th>类型</th>
+                            <th>时长(小时)</th>
+                            <th>讲师</th>
+                            <th>状态</th>
+                            <th>报名状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 数据将通过JavaScript动态生成 -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 培训档案模块 -->
+            <section id="archives-module" class="module">
+                <div class="module-header">
+                    <h2>培训档案</h2>
+                    <div class="user-info">
+                        <span>查看员工：</span>
+                        <select id="archive-employee-select">
+                            <!-- 员工列表将通过JavaScript动态生成 -->
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="employee-summary">
+                    <h3>培训概览</h3>
+                    <div class="summary-cards">
+                        <div class="summary-card">
+                            <div class="card-title">已报名课程</div>
+                            <div class="card-value" id="total-enrolled">0</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="card-title">总学时</div>
+                            <div class="card-value" id="total-hours">0</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="card-title">平均成绩</div>
+                            <div class="card-value" id="avg-score">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <table id="archives-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>课程名称</th>
+                            <th>类型</th>
+                            <th>时长(小时)</th>
+                            <th>讲师</th>
+                            <th>课程状态</th>
+                            <th>考核成绩</th>
+                            <th>满意度</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 数据将通过JavaScript动态生成 -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 统计报表模块 -->
+            <section id="reports-module" class="module">
+                <div class="module-header">
+                    <h2>统计报表</h2>
+                </div>
+                
+                <div class="reports-container">
+                    <div class="report-section">
+                        <h3>培训覆盖率</h3>
+                        <div class="coverage-stats">
+                            <div class="stat-item">
+                                <div class="stat-label">总员工数</div>
+                                <div class="stat-value" id="total-employees">0</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">参训人数</div>
+                                <div class="stat-value" id="trained-employees">0</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">培训覆盖率</div>
+                                <div class="stat-value coverage-percent" id="coverage-rate">0%</div>
+                            </div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="coverage-progress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="report-section">
+                        <h3>课程满意度分析</h3>
+                        <div class="satisfaction-stats">
+                            <div class="stat-item">
+                                <div class="stat-label">总课程数</div>
+                                <div class="stat-value" id="total-courses">0</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">平均满意度</div>
+                                <div class="stat-value satisfaction-score" id="avg-satisfaction">0</div>
+                            </div>
+                        </div>
+                        
+                        <table id="satisfaction-table" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>课程名称</th>
+                                    <th>类型</th>
+                                    <th>讲师</th>
+                                    <th>满意度</th>
+                                    <th>参训人数</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- 数据将通过JavaScript动态生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="report-section">
+                        <h3>课程类型分布</h3>
+                        <div id="type-distribution" class="type-distribution">
+                            <!-- 数据将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 新增/编辑课程模态框 -->
+        <div id="course-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">新增课程</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="course-form">
+                        <input type="hidden" id="course-id">
+                        <div class="form-group">
+                            <label for="course-name">课程名称</label>
+                            <input type="text" id="course-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="course-type">课程类型</label>
+                            <select id="course-type" required>
+                                <option value="管理">管理</option>
+                                <option value="技术">技术</option>
+                                <option value="销售">销售</option>
+                                <option value="制度">制度</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="course-duration">时长(小时)</label>
+                            <input type="number" id="course-duration" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="course-instructor">讲师</label>
+                            <input type="text" id="course-instructor" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="course-status">状态</label>
+                            <select id="course-status" required>
+                                <option value="进行中">进行中</option>
+                                <option value="已结束">已结束</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-btn">取消</button>
+                    <button type="button" class="btn btn-primary" id="save-course-btn">保存</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 确认删除模态框 -->
+        <div id="confirm-modal" class="modal">
+            <div class="modal-content modal-sm">
+                <div class="modal-header">
+                    <h3>确认删除</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <p>确定要删除这个课程吗？</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-delete-btn">取消</button>
+                    <button type="button" class="btn btn-danger" id="confirm-delete-btn">删除</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

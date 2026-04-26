@@ -154,6 +154,15 @@ class TrainingManagementSystem {
             this.renderEnrollmentTable();
         });
 
+        // 重置筛选按钮
+        document.getElementById('reset-course-filter').addEventListener('click', () => {
+            this.resetCourseFilter();
+        });
+
+        document.getElementById('reset-enrollment-filter').addEventListener('click', () => {
+            this.resetEnrollmentFilter();
+        });
+
         // 点击模态框外部关闭
         window.addEventListener('click', (e) => {
             const modals = document.querySelectorAll('.modal');
@@ -292,6 +301,7 @@ class TrainingManagementSystem {
         filteredCourses.forEach(course => {
             const enrollment = employeeEnrollments.find(e => e.courseId === course.id);
             const isEnrolled = !!enrollment;
+            const isCourseFinished = course.status === '已结束';
 
             const row = document.createElement('tr');
             row.innerHTML = `
@@ -299,12 +309,12 @@ class TrainingManagementSystem {
                 <td><span class="type-${course.type}">${course.type}</span></td>
                 <td>${course.duration}</td>
                 <td>${course.instructor}</td>
-                <td><span class="status-tag ${course.status === '进行中' ? 'status-ongoing' : 'status-finished'}">${course.status}</span></td>
+                <td><span class="status-tag ${isCourseFinished ? 'status-finished' : 'status-ongoing'}">${course.status}</span></td>
                 <td><span class="status-tag ${isEnrolled ? 'status-enrolled' : 'status-not-enrolled'}">${isEnrolled ? '已报名' : '未报名'}</span></td>
                 <td class="action-buttons">
                     ${isEnrolled ? 
-                        `<button class="btn btn-secondary btn-sm" onclick="tms.cancelEnrollment(${course.id})">取消报名</button>` : 
-                        `<button class="btn btn-success btn-sm" onclick="tms.enrollCourse(${course.id})">报名</button>`
+                        `<button class="btn btn-secondary btn-sm ${isCourseFinished ? 'disabled' : ''}" ${isCourseFinished ? 'disabled' : ''} onclick="tms.cancelEnrollment(${course.id})">取消报名</button>` : 
+                        `<button class="btn btn-success btn-sm ${isCourseFinished ? 'disabled' : ''}" ${isCourseFinished ? 'disabled' : ''} onclick="tms.enrollCourse(${course.id})">报名</button>`
                     }
                 </td>
             `;
@@ -342,8 +352,24 @@ class TrainingManagementSystem {
             if (!course) return;
 
             totalHours += course.duration;
-            totalScore += enrollment.score;
-            scoreCount++;
+            
+            const isCourseFinished = course.status === '已结束';
+            let scoreDisplay = '';
+            let satisfactionDisplay = '';
+            
+            if (isCourseFinished) {
+                totalScore += enrollment.score;
+                scoreCount++;
+                scoreDisplay = `${enrollment.score}分`;
+                satisfactionDisplay = `
+                    <div class="stars">
+                        ${this.renderStars(enrollment.satisfaction)}
+                    </div>
+                `;
+            } else {
+                scoreDisplay = '<span style="color: #999;">暂无成绩</span>';
+                satisfactionDisplay = '<span style="color: #999;">等待培训结束</span>';
+            }
 
             const row = document.createElement('tr');
             row.innerHTML = `
@@ -351,13 +377,9 @@ class TrainingManagementSystem {
                 <td><span class="type-${course.type}">${course.type}</span></td>
                 <td>${course.duration}</td>
                 <td>${course.instructor}</td>
-                <td><span class="status-tag ${course.status === '进行中' ? 'status-ongoing' : 'status-finished'}">${course.status}</span></td>
-                <td>${enrollment.score}分</td>
-                <td>
-                    <div class="stars">
-                        ${this.renderStars(enrollment.satisfaction)}
-                    </div>
-                </td>
+                <td><span class="status-tag ${isCourseFinished ? 'status-finished' : 'status-ongoing'}">${course.status}</span></td>
+                <td>${scoreDisplay}</td>
+                <td>${satisfactionDisplay}</td>
             `;
             tableBody.appendChild(row);
         });
@@ -636,6 +658,21 @@ class TrainingManagementSystem {
             this.renderEnrollmentTable();
             alert('已取消报名');
         }
+    }
+
+    // 重置课程管理筛选
+    resetCourseFilter() {
+        document.getElementById('course-search').value = '';
+        document.getElementById('course-type-filter').value = '';
+        document.getElementById('course-status-filter').value = '';
+        this.renderCoursesTable();
+    }
+
+    // 重置培训报名筛选
+    resetEnrollmentFilter() {
+        document.getElementById('enrollment-search').value = '';
+        document.getElementById('enrollment-status-filter').value = '';
+        this.renderEnrollmentTable();
     }
 
     // 关闭所有模态框
